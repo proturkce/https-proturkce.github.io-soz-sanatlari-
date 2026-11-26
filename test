@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5. Sınıf Türkçe — Söz Sanatları (20 Tıklamalı Örnek)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --ok-bg: #dcfce7;
+      --ok-border: #16a34a;
+      --ok-text: #14532d;
+      --err-bg: #fee2e2;
+      --err-border: #dc2626;
+      --err-text: #7f1d1d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    /* Üst Sabit Bilgi Çubuğu */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.25);
+    }
+
+    .topbar-inner {
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    .topbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .title-area h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .title-area p {
+      margin: 2px 0 0 0;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .stat-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #1e293b;
+      border: 1px solid #334155;
+    }
+
+    .stat-ok { background: #14532d; border-color: #22c55e; color: #dcfce7; }
+    .stat-err { background: #7f1d1d; border-color: #ef4444; color: #fee2e2; }
+    .stat-score { background: #1e3a8a; border-color: #60a5fa; color: #dbeafe; }
+
+    .progress-wrap {
+      margin-top: 8px;
+      height: 7px;
+      background: #334155;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #3b82f6, #22c55e);
+      transition: width 0.3s ease;
+    }
+
+    /* Ana Alan */
+    .container {
+      max-width: 840px;
+      margin: 14px auto 34px auto;
+      padding: 0 12px;
+    }
+
+    .guide-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      color: #1e3a8a;
+    }
+
+    /* Soru Kartı */
+    .q-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+      transition: border-color 0.2s ease;
+    }
+
+    .q-card.answered-ok {
+      border-color: var(--ok-border);
+      background: #fafffb;
+    }
+
+    .q-card.answered-err {
+      border-color: var(--err-border);
+      background: #fffafa;
+    }
+
+    .q-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 11px;
+    }
+
+    .q-badge {
+      flex-shrink: 0;
+      min-width: 30px;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 8px;
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .q-text {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text);
+      padding-top: 2px;
+    }
+
+    /* 5'li Tıklamalı Seçenek Alanı */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 660px) {
+      .options-grid {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      }
+    }
+
+    .opt-btn {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 8px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      background: #eff6ff;
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+      font-weight: 700;
+    }
+
+    .opt-btn.wrong {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    .feedback {
+      margin-top: 9px;
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback.ok {
+      display: block;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .feedback.err {
+      display: block;
+      background: var(--err-bg);
+      color: var(--err-text);
+    }
+
+    /* Alt Butonlar ve Sonuç */
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .action-btn {
+      padding: 11px 18px;
+      border: none;
+      border-radius: 9px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary { background: #e2e8f0; color: #1e293b; }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-success { background: #16a34a; color: #ffffff; }
+
+    .result-card {
+      display: none;
+      background: #ffffff;
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 20px 16px;
+      text-align: center;
+      margin-top: 18px;
+      box-shadow: 0 6px 20px rgba(29, 78, 216, 0.12);
+    }
+
+    .result-card.show {
+      display: block;
+    }
+
+    .result-score-big {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin: 6px 0;
+    }
+
+    .result-details {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .eba-note {
+      display: inline-block;
+      background: #dcfce7;
+      color: #14532d;
+      border: 1px solid #86efac;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <div class="title-area">
+          <h1>5. Sınıf Türkçe — Söz Sanatları Etkinliği</h1>
+          <p>Benzetme &bull; Kişileştirme &bull; Konuşturma &bull; Abartma &bull; Tezat (20 Örnek)</p>
+        </div>
+        <div class="stats">
+          <span class="stat-pill" id="statSolved">Çözülen: 0 / 20</span>
+          <span class="stat-pill stat-ok" id="statOk">Doğru: 0</span>
+          <span class="stat-pill stat-err" id="statErr">Yanlış: 0</span>
+          <span class="stat-pill stat-score" id="statScore">Puan: 0</span>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="guide-box">
+      <strong>Yönerge:</strong> Aşağıdaki 20 cümleyi okuyunuz. Her cümlede kullanılan söz sanatını alttaki 5 butondan birine tıklayarak seçiniz.
+    </div>
+
+    <div id="questionsWrap"></div>
+
+    <div class="footer-actions">
+      <button class="action-btn btn-secondary" onclick="resetQuiz()">Baştan Çöz</button>
+      <button class="action-btn btn-success" onclick="finishActivity()">Sonucu Gör / Etkinliği Tamamla</button>
+    </div>
+
+    <div class="result-card" id="resultCard">
+      <h2 style="margin:0;">Çalışma Sonucun</h2>
+      <div class="result-score-big" id="finalScoreText">0 / 100</div>
+      <div class="result-details" id="finalDetailsText"></div>
+      <div class="eba-note" id="scormStatusText">Etkinlik sonucu kaydedildi.</div><br />
+      <button class="action-btn btn-primary" onclick="resetQuiz()">Tekrar Çöz</button>
+    </div>
+  </main>
+
+  <script>
+    /* ============== EBA SCORM 1.2 BAĞLANTISI ============== */
+    var scormAPI = null;
+    (function initSCORM() {
+      var win = window, tries = 0;
+      try {
+        while (!win.API && win.parent && win.parent !== win && tries < 10) {
+          win = win.parent;
+          tries++;
+        }
+        scormAPI = win.API || (window.opener ? window.opener.API : null);
+        if (scormAPI) {
+          scormAPI.LMSInitialize("");
+          scormAPI.LMSSetValue("cmi.core.lesson_status", "incomplete");
+          scormAPI.LMSSetValue("cmi.core.score.min", "0");
+          scormAPI.LMSSetValue("cmi.core.score.max", "100");
+          scormAPI.LMSCommit("");
+          window.addEventListener("beforeunload", function () {
+            try { scormAPI.LMSFinish(""); } catch (e) {}
+          });
+        }
+      } catch (e) {
+        scormAPI = null;
+      }
+    })();
+
+    function sendScorm(score, completed) {
+      if (!scormAPI) return;
+      try {
+        scormAPI.LMSSetValue("cmi.core.score.raw", String(score));
+        if (completed) {
+          scormAPI.LMSSetValue("cmi.core.lesson_status", "completed");
+        }
+        scormAPI.LMSCommit("");
+      } catch (e) {}
+    }
+
+    /* ============== 20 SÖZ SANATI SORUSU (HER BİRİNDEN 4 ÖRNEK) ============== */
+    var choices = ["Benzetme", "Kişileştirme", "Konuşturma", "Abartma", "Tezat"];
+
+    var questions = [
+      { id: 1, text: "Pamuk gibi yumuşacık bulutlar gökyüzünü süslüyordu.", answer: "Benzetme", note: "Bulutlar, yumuşaklık bakımından pamuğa benzetilmiştir." },
+      { id: 2, text: "Ağlanacak hâlimize çoğu zaman oturup gülüyoruz.", answer: "Tezat", note: "'Ağlamak' ve 'gülmek' karşıt kavramları bir arada kullanılmıştır." },
+      { id: 3, text: "Bahçedeki güller sabah güneşini görünce neşeyle gülümsedi.", answer: "Kişileştirme", note: "İnsana ait 'neşeyle gülümseme' özelliği güllere verilmiştir." },
+      { id: 4, text: "Bir of çeksem karşıki dağlar yerinden yıkılır.", answer: "Abartma", note: "Of çekmenin gücü dağları yıkacak kadar abartılmıştır." },
+      { id: 5, text: 'Küçük serçe, dala konup: "Bahar ne çabuk geldi!" dedi.', answer: "Konuşturma", note: "İnsan dışındaki bir varlık (serçe) konuşturulmuştur." },
+      { id: 6, text: "Karanlık geceleri aydınlık yarınlara olan umudumuzla aşarız.", answer: "Tezat", note: "'Karanlık' ve 'aydınlık' zıt kavramları bir arada kullanılmıştır." },
+      { id: 7, text: "Kardeşim, okul bahçesinde ceylan gibi seke seke koşuyordu.", answer: "Benzetme", note: "Kardeşinin koşması çeviklik yönüyle ceylana benzetilmiştir." },
+      { id: 8, text: "Rüzgâr bütün gece pencerenin önünde üzgün üzgün iç geçirdi.", answer: "Kişileştirme", note: "İnsana özgü 'üzülüp iç geçirme' özelliği rüzgâra verilmiştir." },
+      { id: 9, text: "Çantam o kadar ağır ki taşımaya kalksam kolum kopacak sanıyorum.", answer: "Abartma", note: "Çantanın ağırlığı gerçeğin çok üzerinde abartılmıştır." },
+      { id: 10, text: 'Kurbağa gölün kıyısında: "En güzel ses bende!" diye övündü.', answer: "Konuşturma", note: "Kurbağa doğrudan insan gibi konuşturulmuştur." },
+      { id: 11, text: "İyi günde de kötü günde de birbirimize destek olmalıyız.", answer: "Tezat", note: "'İyi' ve 'kötü' karşıt anlamlı kavramları bir arada kullanılmıştır." },
+      { id: 12, text: "Minik kedinin gözleri karanlıkta iki yeşil zümrüt gibi parlıyordu.", answer: "Benzetme", note: "Kedinin gözleri parlaklık bakımından yeşil zümrüde benzetilmiştir." },
+      { id: 13, text: 'Kalem, silgiye dönerek: "Sen benim hatalarımı düzeltirsin." dedi.', answer: "Konuşturma", note: "Cansız bir varlık olan kalem konuşturulmuştur." },
+      { id: 14, text: "O kadar çok ağladı ki gözyaşlarından koca bir göl oluştu.", answer: "Abartma", note: "Gözyaşlarının miktarı 'koca bir göl oluşacak kadar' abartılmıştır." },
+      { id: 15, text: "Karşı dağlar, sabahın ilk ışıklarını görünce uykusundan uyandı.", answer: "Kişileştirme", note: "Dağlara insana özgü 'uykudan uyanma' özelliği verilmiştir." },
+      { id: 16, text: "Yaz sıcağında kış soğuğunu özlediğimiz günler oldu.", answer: "Tezat", note: "'Yaz/sıcak' ve 'kış/soğuk' karşıt kavramları bir arada kullanılmıştır." },
+      { id: 17, text: "Yeni yağan kar, bütün köyü bembeyaz bir yorgan gibi örtmüştü.", answer: "Benzetme", note: "Kar, örtücülüğü bakımından bembeyaz bir yorgana benzetilmiştir." },
+      { id: 18, text: 'Kırmızı gül, yanındaki papatyaya: "Bak, herkes bizi izliyor!" dedi.', answer: "Konuşturma", note: "Kırmızı gül insan gibi konuşturulmuştur." },
+      { id: 19, text: "Ödevler birikince masamda dağlar kadar kitap yığıldı.", answer: "Abartma", note: "Kitapların çokluğu 'dağlar kadar' ifadesiyle abartılmıştır." },
+      { id: 20, text: "Küçük dere, güneş ışığında nazlı nazlı kıvrılarak denize koşuyordu.", answer: "Kişileştirme", note: "'Nazlı davranma' özelliği insana aitken dereye verilmiştir." }
+    ];
+
+    var userAnswers = {};
+
+    function renderQuestions() {
+      var wrap = document.getElementById("questionsWrap");
+      wrap.innerHTML = "";
+
+      questions.forEach(function (q) {
+        var card = document.createElement("div");
+        card.className = "q-card";
+        card.id = "card-" + q.id;
+
+        var chosen = userAnswers[q.id];
+        if (chosen) {
+          card.classList.add(chosen === q.answer ? "answered-ok" : "answered-err");
+        }
+
+        var html = '<div class="q-head">' +
+          '<span class="q-badge">' + q.id + '</span>' +
+          '<div class="q-text">' + q.text + '</div>' +
+          '</div>';
+
+        html += '<div class="options-grid">';
+        choices.forEach(function (opt) {
+          var cls = "opt-btn";
+          var dis = "";
+          if (chosen) {
+            dis = " disabled";
+            if (opt === q.answer) cls += " correct";
+            else if (opt === chosen) cls += " wrong";
+          }
+          html += '<button class="' + cls + '"' + dis +
+            ' onclick="selectAnswer(' + q.id + ', \'' + opt + '\')">' + opt + '</button>';
+        });
+        html += '</div>';
+
+        if (chosen) {
+          var isOk = chosen === q.answer;
+          html += '<div class="feedback ' + (isOk ? 'ok' : 'err') + '">' +
+            (isOk ? 'Doğru! ' : 'Yanlış! Doğru cevap: <strong>' + q.answer + '</strong>. ') +
+            q.note + '</div>';
+        }
+
+        card.innerHTML = html;
+        wrap.appendChild(card);
+      });
+
+      updateStats();
+    }
+
+    function selectAnswer(qId, opt) {
+      if (userAnswers[qId]) return;
+      userAnswers[qId] = opt;
+      renderQuestions();
+
+      var stats = calcStats();
+      sendScorm(stats.score, stats.solved === questions.length);
+    }
+
+    function calcStats() {
+      var solved = 0, ok = 0, err = 0;
+      questions.forEach(function (q) {
+        if (userAnswers[q.id]) {
+          solved++;
+          if (userAnswers[q.id] === q.answer) ok++;
+          else err++;
+        }
+      });
+      var score = ok * 5;
+      return { solved: solved, ok: ok, err: err, score: score };
+    }
+
+    function updateStats() {
+      var s = calcStats();
+      document.getElementById("statSolved").textContent = "Çözülen: " + s.solved + " / 20";
+      document.getElementById("statOk").textContent = "Doğru: " + s.ok;
+      document.getElementById("statErr").textContent = "Yanlış: " + s.err;
+      document.getElementById("statScore").textContent = "Puan: " + s.score;
+      document.getElementById("progressBar").style.width = ((s.solved / 20) * 100) + "%";
+    }
+
+    function finishActivity() {
+      var s = calcStats();
+      var card = document.getElementById("resultCard");
+      document.getElementById("finalScoreText").textContent = s.score + " / 100";
+      document.getElementById("finalDetailsText").textContent =
+        "20 sorudan " + s.solved + " tanesini çözdün. (" + s.ok + " Doğru, " + s.err + " Yanlış)";
+      document.getElementById("scormStatusText").textContent =
+        scormAPI ? "Sonucun EBA sistemine kaydedildi." : "Etkinlik tamamlandı. Tekrar çözebilirsin.";
+
+      card.classList.add("show");
+      card.scrollIntoView({ behavior: "smooth" });
+      sendScorm(s.score, true);
+    }
+
+    function resetQuiz() {
+      userAnswers = {};
+      document.getElementById("resultCard").classList.remove("show");
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    renderQuestions();
+  </script>
+</body>
+</html>
